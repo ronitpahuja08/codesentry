@@ -159,7 +159,7 @@ export const secretRules: readonly ScanRule[] = [
     severity: "high",
     remediation:
       "Replace write-all with the smallest explicit permission set required by each job.",
-    pattern: /^\s*permissions:\s*write-all\s*$/gim,
+    pattern: /^[ \t]*permissions:[ \t]*write-all[ \t]*(?:#.*)?$/gim,
     appliesTo: isGitHubWorkflow,
   }),
 ];

@@ -116,4 +116,16 @@ describe("secret scanner", () => {
       ]),
     );
   });
+
+  it("detects broad workflow permissions with inline comments", () => {
+    const findings = scanText({
+      path: ".github/workflows/release.yml",
+      content: "name: Release\npermissions: write-all # needed for release\n",
+    });
+    expect(findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ ruleId: "workflow.write-all-permissions", line: 2 }),
+      ]),
+    );
+  });
 });
