@@ -27,6 +27,9 @@ export async function collectSourceFiles(
 ): Promise<readonly SourceFile[]> {
   const absoluteRoot = resolve(root);
   const maxFileBytes = options.maxFileBytes ?? 1_000_000;
+  if (!Number.isSafeInteger(maxFileBytes) || maxFileBytes < 0) {
+    throw new RangeError("maxFileBytes must be a non-negative safe integer");
+  }
   const ignoredDirectories = options.ignoredDirectories ?? defaultIgnoredDirectories;
   const files: SourceFile[] = [];
 

@@ -34,4 +34,13 @@ describe("repository walker", () => {
 
     expect(await collectSourceFiles(root, { maxFileBytes: 4 })).toEqual([]);
   });
+
+  it.each([-1, 1.5, Number.NaN, Number.POSITIVE_INFINITY])(
+    "rejects invalid file-size limits (%s)",
+    async (maxFileBytes) => {
+      await expect(collectSourceFiles(".", { maxFileBytes })).rejects.toThrow(
+        "maxFileBytes must be a non-negative safe integer",
+      );
+    },
+  );
 });
